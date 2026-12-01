@@ -35,3 +35,21 @@ body{
             padding: 0.2rem 0.5rem;
             border-radius: 0.37rem;
         }
+.filter{
+            width: 13.5rem;
+            padding: 0.37rem 0.6rem;
+            font: inherit;
+            font-size: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 0.25rem;
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
+}
+.filter:hover{
+    border-color: #2a6ebb;
+}
+.filter:focus{
+            outline: none;
+            border-color: #2a6ebb;
+            box-shadow: 0 0 0 3px rgba(42, 110, 187, .25);
+}
