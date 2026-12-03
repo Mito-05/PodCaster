@@ -50,3 +50,18 @@ body {
 .header__title a:active {
     opacity: 0.7;
 }
+
+.loader {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid #cce0f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    0% { transform: rotate(0deg); opacity: 1; }
+    80% { transform: rotate(360deg); opacity: 1; }
+    100% { transform: rotate(360deg); opacity: 0; }
+}
