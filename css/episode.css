@@ -144,3 +144,18 @@ body {
     line-height: 1.4;
     color: var(--muted);
 }
+
+.episode-detail {
+    flex: 1;
+}
+
+.episode-card {
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    box-shadow: var(--shadow);
+}
+
+.episode-card__title {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+}
