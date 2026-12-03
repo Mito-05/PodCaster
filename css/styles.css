@@ -1,8 +1,36 @@
+:root {
+    --color-primary: #2a6ebb;
+    --color-primary-hover: #1d4f8a;
+    --color-text: #333333;
+    --color-text-muted: #666666;
+    --color-border: #e5e5e5;
+    --color-bg: #ffffff;
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.18);
+    --shadow-card-hover: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-    color: #333;
-    background: #fff;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .container {
@@ -11,62 +39,119 @@ body {
     padding: 0 1.25rem 3.65rem;
 }
 
+/* =========================================
+   2. CABECERA Y ANIMACIÓN DE CARGA
+   ========================================= */
 .header {
-    border-bottom: 1px solid #e5e5e5;
-    padding: 0.8rem 0 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.9rem 0 0.6rem;
     margin-bottom: 1.5rem;
 }
 
-.header h1 {
+.header__title {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: bold;
-    color: #2a6ebb;
 }
 
+.header__title a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.header__title a:hover {
+    color: var(--color-primary-hover);
+}
+
+.header__title a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.header__title a:active {
+    opacity: 0.7;
+}
+
+/* Indicador visual de carga */
+.loader {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid rgba(42, 110, 187, 0.25);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spinAndFade 1.1s ease-in-out forwards;
+}
+
+@keyframes spinAndFade {
+    0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    75% {
+        transform: rotate(270deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   3. BARRA DE HERRAMIENTAS (FILTRO)
+   ========================================= */
 .toolbar {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 70px;
+    gap: 0.5rem;
+    margin-bottom: 4.5rem;
 }
 
 .badge {
-    background: #2a6ebb;
+    background: var(--color-primary);
     color: #fff;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: bold;
-    padding: 0.2rem 0.5rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 0.37rem;
 }
 
 .filter {
-    width: 13.5rem;
-    padding: 0.37rem 0.6rem;
+    width: 14.5rem;
+    padding: 0.4rem 0.65rem;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     border: 1px solid #ccc;
     border-radius: 0.25rem;
     background: #fff;
-    transition: border-color .2s, box-shadow .2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .filter:hover {
-    border-color: #2a6ebb;
+    border-color: var(--color-primary);
 }
 
-.filter:focus {
+.filter:focus-visible {
     outline: none;
-    border-color: #2a6ebb;
-    box-shadow: 0 0 0 3px rgba(42, 110, 187, .25);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(42, 110, 187, 0.25);
 }
 
-/* Cuadrícula de podcasts */
+.filter:active {
+    border-color: var(--color-primary-hover);
+}
+
+
 .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 4.4rem 1.25rem;
+    gap: 4.5rem 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -75,23 +160,30 @@ body {
 .card {
     display: block;
     position: relative;
-    box-sizing: border-box;
     height: 100%;
     background: #fff;
     border-radius: 0.25rem;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
-    padding: 3.25rem 0.75rem 1.1rem;
+    box-shadow: var(--shadow-card);
+    padding: 3.5rem 0.85rem 1.2rem;
     text-align: center;
     text-decoration: none;
     color: inherit;
-    transition: transform .25s ease, box-shadow .25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover,
 .card:focus-visible {
     transform: translateY(-0.4rem);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
+    box-shadow: var(--shadow-card-hover);
     outline: none;
+}
+
+.card:focus-visible {
+    box-shadow: var(--shadow-card-hover), 0 0 0 3px rgba(42, 110, 187, 0.4);
+}
+
+.card:active {
+    transform: translateY(-0.15rem);
 }
 
 .card img {
@@ -104,11 +196,12 @@ body {
     border-radius: 50%;
     object-fit: cover;
     background: #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
 .card h2 {
-    margin: 0 0 0.5rem;
-    font-size: 0.62rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.82rem;
     font-weight: bold;
     text-transform: uppercase;
     line-height: 1.3;
@@ -117,23 +210,27 @@ body {
 
 .card p {
     margin: 0;
-    font-size: 0.55rem;
-    color: #777;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
 }
 
-/* Responsive */
+
 @media (max-width: 50rem) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 30rem) {
-    .grid {
-        grid-template-columns: 1fr;
+@media (max-width: 32rem) {
+    .toolbar {
+        justify-content: stretch;
     }
 
     .filter {
         width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
     }
 }
