@@ -1,55 +1,139 @@
-body{
-            margin: 0;
-            font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-            color: #333;
-            background: #fff;
+body {
+    margin: 0;
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+    background: #fff;
 }
+
 .container {
-            max-width: 60rem;
-            margin: 0 auto;
-            padding: 0 1.25rem 3.65rem;
-        }
-.header {
-            border-bottom: 1px solid #e5e5e5;
-            padding: 0.8rem 0 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-.header h1 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: bold;
-            color: #2a6ebb;
-        }
-.toolbar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 70px;
-        }
-.badge {
-            background: #2a6ebb;
-            color: #fff;
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 0.2rem 0.5rem;
-            border-radius: 0.37rem;
-        }
-.filter{
-            width: 13.5rem;
-            padding: 0.37rem 0.6rem;
-            font: inherit;
-            font-size: 0.8rem;
-            border: 1px solid #ccc;
-            border-radius: 0.25rem;
-            background: #fff;
-            transition: border-color .2s, box-shadow .2s;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 3.65rem;
 }
-.filter:hover{
+
+.header {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 0.8rem 0 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2a6ebb;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 70px;
+}
+
+.badge {
+    background: #2a6ebb;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.37rem;
+}
+
+.filter {
+    width: 13.5rem;
+    padding: 0.37rem 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.filter:hover {
     border-color: #2a6ebb;
 }
-.filter:focus{
-            outline: none;
-            border-color: #2a6ebb;
-            box-shadow: 0 0 0 3px rgba(42, 110, 187, .25);
+
+.filter:focus {
+    outline: none;
+    border-color: #2a6ebb;
+    box-shadow: 0 0 0 3px rgba(42, 110, 187, .25);
+}
+
+/* Cuadrícula de podcasts */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4.4rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    background: #fff;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    padding: 3.25rem 0.75rem 1.1rem;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-0.4rem);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
+    outline: none;
+}
+
+.card img {
+    position: absolute;
+    top: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.62rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: #222;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.55rem;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 50rem) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 30rem) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter {
+        width: 100%;
+    }
 }
