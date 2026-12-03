@@ -159,3 +159,54 @@ body {
     margin: 0 0 1rem;
     font-size: 1.2rem;
 }
+
+.episode-card__description {
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.5;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.episode-card__description p {
+    margin: 0 0 0.85rem;
+}
+
+.episode-card__description p:last-child {
+    margin-bottom: 0;
+}
+
+.episode-card__description a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.episode-card__description a:hover,
+.episode-card__description a:focus-visible {
+    text-decoration: underline;
+    outline: none;
+}
+
+.episode-card__description a:active {
+    opacity: 0.7;
+}
+
+.episode-card__player {
+    padding-top: 1.25rem;
+}
+
+.episode-card__player audio {
+    width: 100%;
+    display: block;
+}
+
+
+@media (max-width: 48rem) {
+    .detail-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
